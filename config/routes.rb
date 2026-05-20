@@ -43,4 +43,8 @@ Rails.application.routes.draw do
   resources :books do
     resources :reviews
   end
+
+  if Rails.env.test?
+    get "/test/sign_in/:user_id", to: "test/sessions#create"
+  end
 end

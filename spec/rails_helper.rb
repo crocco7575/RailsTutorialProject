@@ -3,6 +3,7 @@ ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 abort("The Rails environment is running in production mode!") if Rails.env.production?
 require 'rspec/rails'
+require 'support/action_text_helpers'
 
 Dir[Rails.root.join('spec/support/**/*.rb')].sort.each { |f| require f }
 
@@ -14,19 +15,20 @@ end
 
 RSpec.configure do |config|
   config.fixture_paths = [ Rails.root.join('spec/fixtures') ]
-  config.use_transactional_fixtures = true
+  config.use_transactional_fixtures = false
   config.filter_rails_from_backtrace!
   config.include FactoryBot::Syntax::Methods
+  config.include ActionTextHelpers, type: :system
+  config.include ActionTextHelpers, type: :feature
 
 
   Capybara.javascript_driver = :seleniarm
 
   config.before(:each, type: :feature, js: true) do
-    Capybara.server_host = "0.0.0.0" # Listen to all network interfaces
-    Capybara.server_port = 3001     # Use a consistent port
+    Capybara.server_host = "0.0.0.0"
+    Capybara.server_port = 3001
     Capybara.app_host = "http://web:3001"
   end
-
 end
 
 # SHOULD BE OUTSIDE THE RSPEC BLOCK
@@ -37,4 +39,3 @@ Shoulda::Matchers.configure do |config|
     with.library :rails
   end
 end
-

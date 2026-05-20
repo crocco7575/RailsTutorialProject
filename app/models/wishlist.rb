@@ -14,9 +14,8 @@ class Wishlist < ApplicationRecord
     results = results.includes(:wishlist_products).where(wishlist_products: { product_id: params[:product_id] }) if params[:product_id].present?
     results
   end
-  
+
   def wishlist_presentation_name
     "#{user.first_name} #{user.last_name} - #{name}"
   end
-
 end
