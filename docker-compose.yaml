@@ -6,11 +6,20 @@ services:
       - .:/myapp
     ports:
       - "3000:3000"
+      - "3001:3001"
     depends_on:
       - mailcatcher
+      - selenium
 
   mailcatcher:
     image: sj26/mailcatcher
     ports:
       - "1080:1080" # Web interface
       - "1025:1025"
+
+  selenium:
+      image: seleniarm/standalone-chromium:latest
+      ports:
+        - "4444:4444"
+        - "7900:7900"
+        - "5900:5900"
