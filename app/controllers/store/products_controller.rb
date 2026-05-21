@@ -15,7 +15,7 @@ class Store::ProductsController < Store::BaseController
   def create
     @product = Product.new(product_params)
     if @product.save
-      redirect_to store_product_path(@product)
+      redirect_to store_product_path(@product), notice: "Product was successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -26,7 +26,7 @@ class Store::ProductsController < Store::BaseController
 
   def update
     if @product.update(product_params)
-      redirect_to store_product_path(@product)
+      redirect_to store_product_path(@product), notice: "Product was successfully created."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -34,7 +34,7 @@ class Store::ProductsController < Store::BaseController
 
   def destroy
     @product.destroy
-    redirect_to store_products_path
+    redirect_to store_products_path, notice: "#{@product.name} was successfully removed."
   end
 
   private
