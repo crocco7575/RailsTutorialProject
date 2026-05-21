@@ -31,11 +31,10 @@ describe "Admin Interactions", type: :feature, js: true do
         visit store_products_path
         click_link "#{product.name}"
 
-        accept_confirm "Are you sure?" do 
+        accept_confirm "Are you sure?" do
           click_button 'Delete'
         end
         expect(page).to have_content("#{product.name} was successfully removed.")
-
     end
   end
 end

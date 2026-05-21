@@ -2,8 +2,8 @@ require 'rails_helper'
 Rspec.describe "store/products/_form", type: :view do
   let(:product) { create(:product) }
   let(:user) { create(:user) }
-  
-  before do 
+
+  before do
     view.extend(Authentication)
     assign(:product, product)
     allow(Current).to receive(:user).and_return(user)
@@ -22,3 +22,4 @@ Rspec.describe "store/products/_form", type: :view do
     render
     expect(rendered).to have_text("Inventory count")
   end
+end

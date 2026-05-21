@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe "layouts/application", type: :view do
   let(:user) { create(:user) }
-  
-  before do 
+
+  before do
     view.extend(Authentication)
     allow(Current).to receive(:user).and_return(user)
     allow(view).to receive(:authenticated?).and_return(true)
@@ -14,4 +14,4 @@ RSpec.describe "layouts/application", type: :view do
     render
     expect(rendered).to have_rendered(partial: "layouts/_navbar")
   end
-end 
+end

@@ -19,7 +19,4 @@ RSpec.describe "store/products/new", type: :view do
     render
     expect(rendered).to have_link("Cancel", href: store_products_path)
   end
-
-  
-
 end

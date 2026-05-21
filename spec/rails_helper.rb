@@ -44,7 +44,7 @@ require 'rails/controller/testing'
 
 RSpec.configure do |config|
   # This section hooks the gem into your controller specs
-  [:controller, :view, :request].each do |type|
+  [ :controller, :view, :request ].each do |type|
     config.include ::Rails::Controller::Testing::TestProcess, type: type
     config.include ::Rails::Controller::Testing::TemplateAssertions, type: type
   end

@@ -12,7 +12,7 @@ RSpec.describe Store::ProductsController, type: :controller do
   end
 
   describe "assigns to product using setter" do
-    it "assigns the requested product to @product" do 
+    it "assigns the requested product to @product" do
       get :show, params: { id: product.id }
       expect(assigns(:product)).to eq(product)
     end
@@ -23,7 +23,7 @@ RSpec.describe Store::ProductsController, type: :controller do
    it "saves the new product in the database" do
       expect {
         post :create, params: { product: attributes_for(:product) }
-      }.to change {Product.count}.by(1)
+      }.to change { Product.count }.by(1)
     end
     it "redirects to the product show page" do
       post :create, params: { product: attributes_for(:product) }
@@ -81,12 +81,3 @@ RSpec.describe Store::ProductsController, type: :controller do
     end
   end
 end
-  
-
-  
-  
-
-
-
-
-

@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe "store/products/edit", type: :view do
   let(:product) { create(:product) }
   let(:user) { create(:user) }
-  
-  before do 
+
+  before do
     view.extend(Authentication)
 
     assign(:product, product)
@@ -15,7 +15,7 @@ RSpec.describe "store/products/edit", type: :view do
     render
     expect(rendered).to have_selector("form")
   end
-  it "renders the description field" do 
+  it "renders the description field" do
     render
     expect(rendered).to have_content("Description")
   end
