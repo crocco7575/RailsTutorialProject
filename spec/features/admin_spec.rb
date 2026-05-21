@@ -8,6 +8,7 @@ describe "Admin Interactions", type: :feature, js: true do
       click_link 'Settings'
       expect(page).to have_content("Store Settings")
     end
+
     scenario "I can view new product form" do
       visit store_products_path
       click_link 'New product'
@@ -21,8 +22,20 @@ describe "Admin Interactions", type: :feature, js: true do
         fill_in_trix_editor 'product_description', with: 'This is a test product.'
         fill_in 'Inventory count', with: '5'
         click_button 'Create Product'
-        expect(page).to have_content('Test Product')
+        expect(page).to have_content('Product was successfully created.')
       }.to change { Product.count }.by(1)
+    end
+
+    scenario "I can destroy an existing product" do
+      product = create(:product)
+        visit store_products_path
+        click_link "#{product.name}"
+
+        accept_confirm "Are you sure?" do 
+          click_button 'Delete'
+        end
+        expect(page).to have_content("#{product.name} was successfully removed.")
+
     end
   end
 end
